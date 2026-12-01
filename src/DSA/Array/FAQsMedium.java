@@ -206,6 +206,69 @@ public class FAQsMedium {
         }
         return ans;
     }
+    public List<List<Integer>> fourSum(int[] nums, int target) {
+        List<List<Integer>> list = new ArrayList<>();
+        Arrays.sort(nums);
+        for(int i=0;i<nums.length-3;i++){
+            if(i > 0 && nums[i] == nums[i-1])continue;
+            for(int j=i+1;j<nums.length-2;j++){
+                if(j > i+ 1 && nums[j] == nums[j-1])continue;
+                int left = j + 1;
+                int right = nums.length - 1;
+                while(left < right){
+                    int sum = nums[i] + nums[j] + nums[left] + nums[right];
+                    if(sum == target){
+                        list.add(Arrays.asList(nums[i] , nums[j] , nums[left], nums[right]));
+                        while(left < right && nums[left] == nums[left+1])left++;
+                        while(left < right && nums[right] == nums[right-1])right--;
+                        left++;
+                        right--;
+                    }
+                    else if(sum < target)left++;
+                    else if(sum > target)right--;
+                }
+            }
+        }
+        return list;
+    }
+
+    public void swap(int []nums, int i, int j){
+        int temp = nums[i];
+        nums[i] = nums[j];
+        nums[j] = temp;
+    }
+    public void nextPermutation(int[] nums) {
+        int pivot = -1;
+        for(int i=nums.length-2;i>=0;i--){
+            if(nums[i] < nums[i+1]){
+                pivot = i;
+                break;
+            }
+        }
+        if(pivot == -1){
+            int i = 0;
+            int j = nums.length-1;
+            while(i < j){
+                swap(nums,i,j);
+                i++;
+                j--;
+            }
+            return;
+        }
+        for(int i=nums.length-1;i>=0;i--){
+            if(nums[i] > nums[pivot]){
+                swap(nums,i,pivot);
+                break;
+            }
+        }
+        int i = pivot +1;
+        int j = nums.length-1;
+        while(i < j){
+            swap(nums,i,j);
+            i++;
+            j--;
+        }
+    }
 
     public static void main(String[] args) {
 
